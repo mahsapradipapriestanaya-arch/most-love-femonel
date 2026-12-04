@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Lora:ital,wght@0,500;1,500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #8e7a8c, #b57b88, #786c85);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Efek partikel putih beterbangan */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Kartu Utama (Tampilan HP) */
+        .app-container {
+            width: 100%;
+            max-width: 390px;
+            height: 86vh;
+            max-height: 760px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            background: #f5cd88;
+        }
+
+        /* ================= HALAMAN 1: MENU UTAMA ================= */
+        #page-menu {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Header "I Love You" sekarang bisa dipencet */
+        .header-bar {
+            background-color: #826ee2;
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border: none;
+            width: 100%;
+            font-family: 'Quicksand', sans-serif;
+            cursor: pointer;
+            transition: filter 0.2s, transform 0.1s;
+        }
+
+        .header-bar:hover { filter: brightness(1.06); }
+        .header-bar:active { transform: scale(0.99); }
+
+        .menu-icon {
+            position: absolute;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .menu-icon span {
+            display: block;
+            height: 3.5px;
+            background: white;
+            border-radius: 2px;
+        }
+        .menu-icon span:nth-child(1) { width: 26px; }
+        .menu-icon span:nth-child(2) { width: 18px; }
+        .menu-icon span:nth-child(3) { width: 10px; }
+
+        /* Baris-baris opsi warna-warni */
+        .option-btn {
+            border: none;
+            width: 100%;
+            padding: 16px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.28rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: filter 0.2s, transform 0.1s;
+            text-align: center;
+        }
+
+        .option-btn:hover { filter: brightness(1.05); }
+        .option-btn:active { transform: scale(0.98); }
+
+        .opt-1 { background-color: #fd96a9; } /* Pink (Aku) */
+        .opt-2 { background-color: #c2cfd4; } /* Abu kebiruan (Sayang) */
+        .opt-3 { background-color: #cca7a5; } /* Coklat muda (Kamu) */
+        .opt-honeybee { background-color: #e6b86a; } /* Card baru: Honeybee */
+
+        /* Bagian Nama, Honeybee & Tanggal/Jam */
+        .yellow-section {
+            background-color: #f4cc84;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: white;
+            text-align: center;
+        }
+
+        .name-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.28rem;
+            font-weight: 700;
+            padding: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: filter 0.2s;
+        }
+        .name-btn:hover { background: rgba(255,255,255,0.1); }
+
+        /* Opsi Spesial Menuju Kado */
+        .gift-trigger-btn {
+            background: rgba(255, 255, 255, 0.28);
+            border: 2px dashed #fff;
+            color: #5a4632;
+            margin: 8px 25px;
+            padding: 10px;
+            border-radius: 12px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        /* Kotak Tanggal & Waktu Real-time */
+        .datetime-wrapper {
+            color: #3a352f;
+            font-weight: 700;
+        }
+
+        .date-box {
+            border-top: 2px solid #3a352f;
+            border-bottom: 2px solid #3a352f;
+            padding: 12px 10px;
+            font-size: 1.5rem;
+            line-height: 1.25;
+        }
+
+        .time-box {
+            padding: 13px 10px;
+            font-size: 1.45rem;
+        }
+
+        /* ================= HALAMAN 2: DETAIL FOTO & KATA ================= */
+        #page-detail {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .detail-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 28px;
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 5px;
+        }
+        .back-btn span {
+            display: block;
+            height: 3.5px;
+            background: white;
+            border-radius: 2px;
+        }
+        .back-btn span:nth-child(1) { width: 26px; }
+        .back-btn span:nth-child(2) { width: 18px; }
+        .back-btn span:nth-child(3) { width: 10px; }
+
+        .photo-frame {
+            width: 245px;
+            height: 280px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+            margin-bottom: 26px;
+            background: #fff;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .quote-text {
+            font-family: 'Lora', serif;
+            font-size: 1.1rem;
+            line-height: 1.65;
+            padding: 0 12px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* ================= HALAMAN HONEYBEE: TUMPUKAN POLAROID ================= */
+        #page-polaroid {
+            display: none;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #e6b86a 0%, #f7d99c 100%);
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #4a3820;
+            animation: fadeIn 0.4s ease;
+            overflow: hidden;
+        }
+
+        .polaroid-stack {
+            position: relative;
+            width: 260px;
+            height: 335px;
+            margin-top: 15px;
+            margin-bottom: 25px;
+            touch-action: pan-y;
+        }
+
+        .polaroid-card {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            padding: 14px 14px 45px 14px;
+            border-radius: 6px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+            cursor: grab;
+            user-select: none;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .polaroid-card:active {
+            cursor: grabbing;
+        }
+
+        .polaroid-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 3px;
+            pointer-events: none;
+            background: #f0f0f0;
+        }
+
+        .polaroid-caption {
+            font-family: 'Caveat', cursive;
+            font-size: 1.45rem;
+            color: #444;
+            text-align: center;
+            margin-top: 10px;
+            pointer-events: none;
+        }
+
+        .swipe-hint {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #5c4524;
+            background: rgba(255, 255, 255, 0.55);
+            padding: 8px 18px;
+            border-radius: 20px;
+            margin-top: auto;
+            margin-bottom: 10px;
+        }
+
+        /* ================= HALAMAN 3: KADO, BALON & TEDDY BEAR ================= */
+        #page-gift {
+            display: none;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .gift-back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border: none;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            color: #d6336c;
+            cursor: pointer;
+            z-index: 20;
+        }
+
+        .gift-instruction {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #b5174c;
+            margin-bottom: 30px;
+            z-index: 15;
+            transition: opacity 0.5s;
+        }
+
+        .gift-box-container {
+            cursor: pointer;
+            position: relative;
+            z-index: 15;
+            transition: transform 0.3s;
+            animation: bounceGift 1.8s infinite;
+        }
+
+        .gift-box-container:hover { transform: scale(1.08); }
+
+        @keyframes bounceGift {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .gift-emoji {
+            font-size: 110px;
+            user-select: none;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            font-size: 48px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 12;
+            animation: flyBalloon ease-in forwards;
+        }
+
+        @keyframes flyBalloon {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-45vh) rotate(10deg); }
+            100% { transform: translateY(-110vh) rotate(-10deg); opacity: 0.9; }
+        }
+
+        .teddy-surprise {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            z-index: 18;
+            animation: popUpBear 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popUpBear {
+            0% { transform: scale(0) translateY(50px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .teddy-emoji {
+            font-size: 125px;
+            filter: drop-shadow(0 12px 20px rgba(0,0,0,0.2));
+            margin-bottom: 15px;
+        }
+
+        .teddy-message {
+            background: rgba(255, 255, 255, 0.88);
+            color: #c9184a;
+            padding: 16px 22px;
+            border-radius: 18px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="app-container">
+        
+        <!-- ================= HALAMAN 1: MENU UTAMA ================= -->
+        <div id="page-menu">
+            <!-- Header "I Love You" sekarang bisa diklik -->
+            <button class="header-bar" onclick="openDetail('iloveyou')">
+                <div class="menu-icon">
+                    <span></span><span></span><span></span>
+                </div>
+                <span>I Love You</span>
+            </button>
+
+            <!-- Opsi 1 -->
+            <button class="option-btn opt-1" onclick="openDetail('aku')">Aku</button>
+            
+            <!-- Opsi 2 -->
+            <button class="option-btn opt-2" onclick="openDetail('sayang')">Sayang</button>
+            
+            <!-- Opsi 3 -->
+            <button class="option-btn opt-3" onclick="openDetail('kamu')">Kamu</button>
+
+            <div class="yellow-section">
+                <div>
+                    <!-- Opsi 4 (Nama) -->
+                    <button class="name-btn" onclick="openDetail('nama')">Monerra</button>
+                    
+                    <!-- Card Baru: Honeybee (Tumpukan Polaroid) -->
+                    <button class="option-btn opt-honeybee" onclick="openPolaroidPage()">🐝 Honeybee</button>
+                </div>
+
+                <!-- Opsi Menuju Halaman Kado -->
+                <button class="gift-trigger-btn" onclick="openGiftPage()">
+                    🎁 buka last ya my love!
+                </button>
+
+                <!-- Tanggal & Jam Real-Time -->
+                <div class="datetime-wrapper">
+                    <div class="date-box" id="live-date">Memuat tanggal...</div>
+                    <div class="time-box" id="live-time">00:00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= HALAMAN 2: DETAIL FOTO & KATA ================= -->
+        <div id="page-detail">
+            <div class="detail-header">
+                <button class="back-btn" onclick="goBackMenu()" title="Kembali">
+                    <span></span><span></span><span></span>
+                </button>
+                <span id="detail-title">Judul</span>
+            </div>
+
+            <div class="photo-frame">
+                <img id="detail-img" src="" alt="Foto Kenangan">
+            </div>
+
+            <p class="quote-text" id="detail-quote">
+                Kata-kata romantis di sini...
+            </p>
+        </div>
+
+        <!-- ================= HALAMAN BARU: HONEYBEE (POLAROID) ================= -->
+        <div id="page-polaroid">
+            <div class="detail-header" style="color: #4a3820;">
+                <button class="back-btn" onclick="closePolaroidPage()" title="Kembali">
+                    <span style="background: #4a3820;"></span>
+                    <span style="background: #4a3820;"></span>
+                    <span style="background: #4a3820;"></span>
+                </button>
+                <span>🐝 Honeybee</span>
+            </div>
+
+            <!-- Tumpukan Kartu Polaroid -->
+            <div class="polaroid-stack" id="polaroid-stack"></div>
+
+            <div class="swipe-hint">👈 Geser foto ke samping 👉</div>
+        </div>
+
+        <!-- ================= HALAMAN 3: KADO, BALON & TEDDY BEAR ================= -->
+        <div id="page-gift">
+            <button class="gift-back-btn" onclick="closeGiftPage()">← Kembali</button>
+
+            <div class="gift-instruction" id="gift-text">
+                pencet aku plis! ✨
+            </div>
+
+            <div class="gift-box-container" id="gift-box" onclick="openTheGift()">
+                <div class="gift-emoji">🎁</div>
+            </div>
+
+            <div class="teddy-surprise" id="teddy-area">
+                <div class="teddy-emoji">🧸❤️</div>
+                <div class="teddy-message">
+                    Happy mensive untuk pacar aku tersayang. <br>
+                    Peluk jauh dari boneka ini buat kamu, sebagai pengganti absennya aku.<br>
+                    I Love You More! 💕
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. DATA UNTUK SETIAP OPSI (Termasuk "I Love You")
+        const contentData = {
+            iloveyou: {
+                title: "I Love You",
+                bgColor: "#826ee2",
+                image: "hcf.jpg.jpg",
+                quote: "Dari sekian banyak hal indah di dunia ini, mencintaimu adalah hal favorit yang tidak pernah ingin aku hentikan."
+            },
+            aku: {
+                title: "Aku",
+                bgColor: "#fd96a9",
+                image: "hcb.jpg.jpg",
+                quote: "Aku butuh kamu seperti jantung membutuhkan detik. Aku menginginkanmu seperti gurun pasir yang mengharapkan hujan. Aku berharap kita bisa selalu bersama."
+            },
+            sayang: {
+                title: "Sayang",
+                bgColor: "#a9bec6",
+                image: "cpcat.jpg.jpg",
+                quote: "Sayang, terima kasih sudah hadir dan membuat hari-hariku jauh lebih berwarna dari sebelumnya. happy mensive buat kamu, semoga kita bisa selalu bersama dan saling menyayangi. I Love You My Honeybee!"
+            },
+            kamu: {
+                title: "Kamu",
+                bgColor: "#cca7a5",
+                image: "mbl.jpg.jpg",
+                quote: "Kamu adalah alasan paling sederhana kenapa aku selalu tersenyum. Kamulah matahariku, kamulah pelangi di setiap hujan yang datang. Aku menyayangimu lebih dari kata-kata yang bisa aku ucapkan."
+            },
+            nama: {
+                title: "Monerra",
+                bgColor: "#e8be74",
+                image: "mg.jpg.jpg",
+                quote: "Untuk seseorang yang namanya selalu ada di hatiku. Tetaplah jadi dirimu yang paling manis."
+            }
+        };
+
+        // 2. DATA FOTO POLAROID UNTUK CARD "HONEYBEE" (Bisa tambah/ganti fotonya di sini)
+        const polaroidPhotos = [
+            {
+                image: "ms.jpg.jpg",
+                caption: "Senyum favoritku ✨"
+            },
+            {
+                image: "cph.jpg",
+                caption: "Hari manis bersamamu 🍯"
+            },
+            {
+                image: "mp.jpg.jpg",
+                caption: "My Honeybee 🐝💛"
+            },
+            {
+                image: "mb.jpg.jpg",
+                caption: "most love 💕"
+            }
+        ];
+
+        // 3. NAVIGASI KE HALAMAN DETAIL
+        function openDetail(key) {
+            const data = contentData[key];
+            document.getElementById('detail-title').innerText = data.title;
+            document.getElementById('detail-img').src = data.image;
+            document.getElementById('detail-quote').innerText = data.quote;
+            
+            const detailPage = document.getElementById('page-detail');
+            detailPage.style.backgroundColor = data.bgColor;
+
+            document.getElementById('page-menu').style.display = 'none';
+            detailPage.style.display = 'flex';
+        }
+
+        function goBackMenu() {
+            document.getElementById('page-detail').style.display = 'none';
+            document.getElementById('page-menu').style.display = 'flex';
+        }
+
+        // 4. LOGIKA TUMPUKAN POLAROID YANG BISA DIGESER KE SAMPING
+        function openPolaroidPage() {
+            document.getElementById('page-menu').style.display = 'none';
+            document.getElementById('page-polaroid').style.display = 'flex';
+            renderPolaroids();
+        }
+
+        function closePolaroidPage() {
+            document.getElementById('page-polaroid').style.display = 'none';
+            document.getElementById('page-menu').style.display = 'flex';
+        }
+
+        function renderPolaroids() {
+            const stack = document.getElementById('polaroid-stack');
+            stack.innerHTML = '';
+
+            // Render dari belakang ke depan agar foto pertama ada di paling atas
+            for (let i = polaroidPhotos.length - 1; i >= 0; i--) {
+                const item = polaroidPhotos[i];
+                const card = document.createElement('div');
+                card.className = 'polaroid-card';
+                
+                // Efek miring acak sedikit seperti tumpukan foto asli
+                const randomAngle = (i === 0) ? 0 : ((i % 2 === 0 ? 1 : -1) * (i * 3));
+                card.style.transform = `rotate(${randomAngle}deg) scale(${1 - i * 0.03})`;
+                card.style.zIndex = polaroidPhotos.length - i;
+
+                card.innerHTML = `
+                    <img src="${item.image}" alt="Polaroid">
+                    <div class="polaroid-caption">${item.caption}</div>
+                `;
+
+                if (i === 0) {
+                    enableSwipe(card);
+                }
+                stack.appendChild(card);
+            }
+        }
+
+        function enableSwipe(card) {
+            let startX = 0;
+            let currentX = 0;
+            let isDragging = false;
+
+            const onStart = (clientX) => {
+                isDragging = true;
+                startX = clientX;
+                card.style.transition = 'none';
+            };
+
+            const onMove = (clientX) => {
+                if (!isDragging) return;
+                currentX = clientX - startX;
+                const rotate = currentX * 0.08;
+                card.style.transform = `translateX(${currentX}px) rotate(${rotate}deg)`;
+            };
+
+            const onEnd = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                card.style.transition = 'transform 0.35s ease, opacity 0.3s ease';
+
+                // Jika digeser cukup jauh ke kiri atau kanan (> 80px)
+                if (Math.abs(currentX) > 80) {
+                    const direction = currentX > 0 ? 1 : -1;
+                    card.style.transform = `translateX(${direction * 400}px) rotate(${direction * 25}deg)`;
+                    card.style.opacity = '0';
+
+                    setTimeout(() => {
+                        // Pindahkan foto paling depan ke urutan paling belakang (looping)
+                        const firstPhoto = polaroidPhotos.shift();
+                        polaroidPhotos.push(firstPhoto);
+                        renderPolaroids();
+                    }, 280);
+                } else {
+                    // Kembalikan ke tengah jika geserannya kurang jauh
+                    card.style.transform = 'translateX(0px) rotate(0deg)';
+                }
+                currentX = 0;
+            };
+
+            // Event Sentuh (HP)
+            card.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX));
+            card.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX));
+            card.addEventListener('touchend', onEnd);
+
+            // Event Mouse (Laptop/PC)
+            card.addEventListener('mousedown', (e) => onStart(e.clientX));
+            window.addEventListener('mousemove', (e) => onMove(e.clientX));
+            window.addEventListener('mouseup', onEnd);
+        }
+
+        // 5. FUNGSI HALAMAN KADO, BALON TERBANG & TEDDY BEAR
+        let giftOpened = false;
+
+        function openGiftPage() {
+            document.getElementById('page-menu').style.display = 'none';
+            document.getElementById('page-gift').style.display = 'flex';
+        }
+
+        function closeGiftPage() {
+            document.getElementById('page-gift').style.display = 'none';
+            document.getElementById('page-menu').style.display = 'flex';
+            
+            giftOpened = false;
+            document.getElementById('gift-box').style.display = 'block';
+            document.getElementById('gift-text').style.opacity = '1';
+            document.getElementById('teddy-area').style.display = 'none';
+        }
+
+        function openTheGift() {
+            if (giftOpened) return;
+            giftOpened = true;
+
+            document.getElementById('gift-box').style.display = 'none';
+            document.getElementById('gift-text').style.opacity = '0';
+
+            const giftPage = document.getElementById('page-gift');
+            const balloonEmojis = ['🎈', '🎈', '💖', '🎈', '✨', '🎈'];
+
+            for (let i = 0; i < 22; i++) {
+                setTimeout(() => {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'balloon';
+                    balloon.innerText = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
+                    balloon.style.left = Math.random() * 85 + '%';
+                    const duration = (Math.random() * 2 + 2.5);
+                    balloon.style.animationDuration = duration + 's';
+                    giftPage.appendChild(balloon);
+                    setTimeout(() => balloon.remove(), duration * 1000);
+                }, i * 130);
+            }
+
+            setTimeout(() => {
+                document.getElementById('teddy-area').style.display = 'flex';
+            }, 2600);
+        }
+
+        // 6. TANGGAL & WAKTU REAL-TIME
+        function updateDateTime() {
+            const now = new Date();
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+            const dayName = days[now.getDay()];
+            const dateNum = now.getDate();
+            const monthName = months[now.getMonth()];
+            const year = now.getFullYear();
+
+            document.getElementById('live-date').innerText = `${dayName}, ${dateNum} ${monthName} ${year}`;
+
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours < 10 ? '0' + hours : hours;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+
+            document.getElementById('live-time').innerText = `${hours}:${minutes} ${ampm}`;
+        }
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+
+        // 7. EFEK PARTIKEL BINTIK PUTIH
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 35; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 4 + 2 + 'px';
+            p.style.width = size;
+            p.style.height = size;
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 6 + 5) + 's';
+            p.style.animationDelay = (Math.random() * 5) + 's';
+            particlesContainer.appendChild(p);
+        }
+    </script>
+</body>
+</html>
